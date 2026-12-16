@@ -1,0 +1,60 @@
+{
+  "notice": "All offers and supplier names are fictional.",
+  "suppliers": [
+    {
+      "id": "RW-01",
+      "name": "Nyungwe Highlands Coffee",
+      "country": "Rwanda",
+      "grade": 86,
+      "price": 6.8,
+      "stock": 12000,
+      "days": 18,
+      "docs": [
+        "Origin certificate",
+        "Quality report",
+        "Commercial invoice"
+      ]
+    },
+    {
+      "id": "RW-02",
+      "name": "Lake Kivu Growers",
+      "country": "Rwanda",
+      "grade": 84,
+      "price": 5.9,
+      "stock": 8000,
+      "days": 14,
+      "docs": [
+        "Origin certificate",
+        "Commercial invoice"
+      ]
+    },
+    {
+      "id": "KE-01",
+      "name": "Central Highlands Collective",
+      "country": "Kenya",
+      "grade": 88,
+      "price": 7.4,
+      "stock": 16000,
+      "days": 24,
+      "docs": [
+        "Origin certificate",
+        "Quality report",
+        "Commercial invoice",
+        "Packing list"
+      ]
+    },
+    {
+      "id": "ET-01",
+      "name": "Sidama Producers Network",
+      "country": "Ethiopia",
+      "grade": 87,
+      "price": 6.5,
+      "stock": 10000,
+      "days": 26,
+      "docs": [
+        "Quality report",
+        "Packing list"
+      ]
+    }
+  ]
+}

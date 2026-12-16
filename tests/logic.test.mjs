@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {compare} from '../logic.mjs';
+const {suppliers}=JSON.parse(readFileSync(new URL('../catalog.json',import.meta.url),'utf8'));
+const query={qty:5000,price:7,grade:85,country:''};
+test('default filters and ranking',()=>assert.deepEqual(compare(suppliers,query).map(x=>x.id),['ET-01','RW-01']));
+test('Rwanda filter',()=>assert.deepEqual(compare(suppliers,{...query,country:'Rwanda'}).map(x=>x.id),['RW-01']));
+test('impossible volume',()=>assert.equal(compare(suppliers,{...query,qty:999999}).length,0));
+test('goods cost and missing sample documents',()=>{const [x]=compare(suppliers,query);assert.equal(x.total,32500);assert.deepEqual(x.missing,['Origin certificate','Commercial invoice']);});
+test('reject invalid input',()=>assert.throws(()=>compare(suppliers,{...query,qty:0})));

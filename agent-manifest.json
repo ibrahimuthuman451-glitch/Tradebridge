@@ -1,0 +1,40 @@
+{
+  "brand": "TradeBridge AI",
+  "networks": [
+    {
+      "name": "tradebridge",
+      "front_man": "trade_coordinator",
+      "hocon": "./tradebridge.network.json",
+      "description": "Fictional coffee supplier discovery, comparison and document readiness.",
+      "sample_queries": [
+        "Find 5000 kg of coffee grade 85+ under $7/kg",
+        "Compare quotes and document gaps"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "External peer calls are not enabled in this prototype."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_catalog"
+    ]
+  }
+}

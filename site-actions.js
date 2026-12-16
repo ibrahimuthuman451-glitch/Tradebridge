@@ -1,0 +1,1 @@
+export async function getCatalog(){const r=await fetch("./catalog.json");if(!r.ok)throw Error("Catalog unavailable");return r.json()}export function registerActions(registry){registry.register({name:"get_catalog",description:"Read fictional supplier data",effect:"read",inputSchema:{type:"object",properties:{},additionalProperties:false},execute:getCatalog})}

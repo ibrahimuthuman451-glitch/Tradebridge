@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "description": "Fictional coffee supplier discovery, comparison and document readiness."
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini"
+  },
+  "max_steps": 8,
+  "tools": [
+    {
+      "name": "trade_coordinator",
+      "function": {
+        "description": "Coordinate trade research",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "A trade inquiry in plain language"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Delegate to discovery, comparison and readiness as appropriate. Use tool results, label all data fictional, never place orders.",
+      "tools": [
+        "discovery",
+        "comparison",
+        "readiness"
+      ]
+    },
+    {
+      "name": "discovery",
+      "function": {
+        "description": "Discover matching suppliers",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "A trade inquiry in plain language"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Read the catalog and identify matching suppliers; never invent quotes.",
+      "tools": [
+        "website_get_catalog"
+      ]
+    },
+    {
+      "name": "comparison",
+      "function": {
+        "description": "Compare available offers",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "A trade inquiry in plain language"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Read catalog and compare price, quality, volume and lead time; label quotes fictional.",
+      "tools": [
+        "website_get_catalog"
+      ]
+    },
+    {
+      "name": "readiness",
+      "function": {
+        "description": "Review sample documentation",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "A trade inquiry in plain language"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Read catalog. Check the four sample document names. Not legal advice or clearance.",
+      "tools": [
+        "website_get_catalog"
+      ]
+    },
+    {
+      "name": "website_get_catalog",
+      "toolbox": "website_get_catalog"
+    }
+  ]
+}
