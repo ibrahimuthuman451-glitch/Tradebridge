@@ -6,7 +6,7 @@ Open agentic trade prototype connecting African producers and global buyers thro
 
 ## Run locally
 
-Requires Python 3 and a modern browser. From the repository root run `python -m http.server 8000`, then open http://localhost:8000. No API key is required for supplier filters, comparisons, sample documentation checks or JSON export.
+Requires Python 3 and a modern browser. From the repository root run `python -m http.server 8000`, then open http://localhost:8000. No API key is required for the sample chat, supplier filters, or JSON export. The sample chat loads the published manifest and agent graph, runs its coordinator and three specialist agents with a deterministic model substitute, and calls the read-only site catalog action. For sample queries, specify quantity in kg, price in USD/kg, minimum grade, and optionally one of Rwanda, Kenya, or Ethiopia. The applied constraints are echoed in the answer. Leave the API key blank to use this mode.
 
 Optional AI agent execution uses visitor-supplied API credentials and an OpenAI-compatible provider. Provider costs may apply. Never enter confidential trade information. The prototype does not persist keys. All suppliers, prices and documentation records are fictional; no orders, payments, regulatory certification or verification are provided.
 
@@ -25,7 +25,7 @@ A static competition prototype. The public manifest and network definitions are 
 
 ## Tests
 
-Run `node --test tests/logic.test.mjs` with Node.js 18 or newer.
+Run `node --test tests/*.test.mjs` with Node.js 18 or newer.
 
 ## License
 
